@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { ShieldAlert, Eye, Send, CheckCircle2, LogIn } from "lucide-react";
 
-const API_URL = "https://https://onrender.com";
+const API_URL = "https://green-audit-verify.onrender.com/api";
 
 export function PublicCitizenView({ onBackToLogin }) {
   const [tip, setTip] = useState({ location: "Joda-Barbil Forest Corridor", description: "" });

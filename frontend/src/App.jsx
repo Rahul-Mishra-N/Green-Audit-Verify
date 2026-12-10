@@ -7,7 +7,7 @@ import { MiningMapTab } from "./MiningMapTab";
 import { LoginPage } from "./LoginPage";
 import { PublicCitizenView } from "./PublicCitizenView";
 
-const API_URL = "https://https://onrender.com";
+const API_URL = "https://green-audit-verify.onrender.com/api";
 
 export default function App() {
   const [user, setUser] = useState(null);
