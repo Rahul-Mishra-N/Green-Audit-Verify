@@ -7,7 +7,7 @@ import { MiningMapTab } from "./MiningMapTab";
 import { LoginPage } from "./LoginPage";
 import { PublicCitizenView } from "./PublicCitizenView";
 
-const API = "http://localhost:8000/api";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 export default function App() {
   const [user, setUser] = useState(null);
