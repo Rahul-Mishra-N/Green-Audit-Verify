@@ -13,7 +13,7 @@ export function PublicCitizenView({ onBackToLogin }) {
     e.preventDefault();
     setSubmitting(true);
     try {
-      const res = await axios.post(API + "/whistleblower", tip);
+      const res = await axios.post(API_URL + "/whistleblower", tip);
       setReceipt(res.data);
       setTip({ ...tip, description: "" });
     } catch (err) {

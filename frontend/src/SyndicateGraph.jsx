@@ -9,7 +9,7 @@ export function SyndicateGraph() {
   const [selectedNode, setSelectedNode] = useState(null);
 
   useEffect(() => {
-    axios.get(API + "/syndicate-graph").then((res) => setGraph(res.data)).catch(console.error);
+    axios.get(API_URL + "/syndicate-graph").then((res) => setGraph(res.data)).catch(console.error);
   }, []);
 
   const transporters = graph.nodes.filter((n) => n.type === "transporter");

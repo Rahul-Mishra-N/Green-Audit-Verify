@@ -32,7 +32,7 @@ export default function App() {
   const [tipReceipt, setTipReceipt] = useState(null);
 
   const fetchDashboard = async () => {
-    try { const res = await axios.get(API + "/dashboard"); setData(res.data); } catch (e) { console.error(e); }
+    try { const res = await axios.get(API_URL + "/dashboard"); setData(res.data); } catch (e) { console.error(e); }
   };
 
   useEffect(() => {
@@ -62,7 +62,7 @@ export default function App() {
   const handleVerifySubmit = async (e) => {
     e.preventDefault();
     setLoadingAi(true);
-    const res = await axios.post(API + "/verify-transit", form);
+    const res = await axios.post(API_URL + "/verify-transit", form);
     setSelectedTx(res.data.transaction);
     setAiReport(res.data.ai_investigation);
     setLoadingAi(false);
@@ -71,7 +71,7 @@ export default function App() {
 
   const inspectRow = async (id) => {
     setLoadingAi(true);
-    const res = await axios.get(API + "/investigate/" + id);
+    const res = await axios.get(API_URL + "/investigate/" + id);
     setSelectedTx(res.data.transaction);
     setAiReport(res.data.ai_investigation);
     setLoadingAi(false);
@@ -83,13 +83,13 @@ export default function App() {
     const fd = new FormData();
     fd.append("file", file);
     fd.append("declared_tonnes", form.declared_tonnes);
-    const res = await axios.post(API + "/cv-estimate-load", fd);
+    const res = await axios.post(API_URL + "/cv-estimate-load", fd);
     setCvResult(res.data);
     setForm({ ...form, actual_tonnes: res.data.cv_estimated_tonnes });
   };
 
-  const runSatelliteScan = async () => { const res = await axios.post(API + "/satellite-scan"); setSatResult(res.data); };
-  const runPatternDetection = async () => { const res = await axios.get(API + "/patterns"); setPatternReport(res.data.pattern_report); };
+  const runSatelliteScan = async () => { const res = await axios.post(API_URL + "/satellite-scan"); setSatResult(res.data); };
+  const runPatternDetection = async () => { const res = await axios.get(API_URL + "/patterns"); setPatternReport(res.data.pattern_report); };
 
   const startVoiceListening = () => {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -110,14 +110,14 @@ export default function App() {
   const executeVoiceQuery = async (q) => {
     const queryText = q || voiceQuery;
     if (!queryText) return;
-    const res = await axios.post(API + "/voice-query", { query: queryText });
+    const res = await axios.post(API_URL + "/voice-query", { query: queryText });
     setVoiceAnswer(res.data.answer);
     if ("speechSynthesis" in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance(res.data.answer));
   };
 
   const submitWhistleblower = async (e) => {
     e.preventDefault();
-    const res = await axios.post(API + "/whistleblower", tip);
+    const res = await axios.post(API_URL + "/whistleblower", tip);
     setTipReceipt(res.data);
     setTip({ ...tip, description: "" });
     fetchDashboard();
