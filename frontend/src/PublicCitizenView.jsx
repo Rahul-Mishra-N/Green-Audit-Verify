@@ -1,8 +1,8 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import axios from "axios";
 import { ShieldAlert, Eye, Send, CheckCircle2, LogIn } from "lucide-react";
 
-const API = "http://localhost:8000/api";
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "https://onrender.com") + "";
 
 export function PublicCitizenView({ onBackToLogin }) {
   const [tip, setTip] = useState({ location: "Joda-Barbil Forest Corridor", description: "" });

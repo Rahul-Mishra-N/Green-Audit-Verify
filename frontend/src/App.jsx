@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { ShieldAlert, Truck, Satellite, Eye, Lock, BarChart3, LogOut } from "lucide-react";
 import { CheckpostTab } from "./CheckpostTab";
@@ -7,7 +7,7 @@ import { MiningMapTab } from "./MiningMapTab";
 import { LoginPage } from "./LoginPage";
 import { PublicCitizenView } from "./PublicCitizenView";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "https://onrender.com") + "";
 
 export default function App() {
   const [user, setUser] = useState(null);
