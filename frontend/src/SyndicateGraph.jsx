@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Network, AlertOctagon } from "lucide-react";
 
-const API_URL = "https://onrender.com";
+const API_URL = "https://https://onrender.com";
 
 export function SyndicateGraph() {
   const [graph, setGraph] = useState({ nodes: [], edges: [] });

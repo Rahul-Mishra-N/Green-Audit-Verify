@@ -1,7 +1,7 @@
 import React from "react";
 import { Truck, Mic, FileDown, Sparkles } from "lucide-react";
 
-const API_URL = "https://onrender.com";
+const API_URL = "https://https://onrender.com";
 
 const badge = (sev) => {
   if (sev === "Critical") return "bg-red-500/20 text-red-400 border-red-500/40";

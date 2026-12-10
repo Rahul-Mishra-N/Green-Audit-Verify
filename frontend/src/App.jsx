@@ -7,7 +7,7 @@ import { MiningMapTab } from "./MiningMapTab";
 import { LoginPage } from "./LoginPage";
 import { PublicCitizenView } from "./PublicCitizenView";
 
-const API_URL = "https://onrender.com";
+const API_URL = "https://https://onrender.com";
 
 export default function App() {
   const [user, setUser] = useState(null);
