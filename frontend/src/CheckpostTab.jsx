@@ -1,7 +1,7 @@
 import React from "react";
 import { Truck, Mic, FileDown, Sparkles } from "lucide-react";
 
-const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "https://onrender.com") + "";
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "https://green-audit-verify.onrender.com") + "";
 
 const badge = (sev) => {
   if (sev === "Critical") return "bg-red-500/20 text-red-400 border-red-500/40";

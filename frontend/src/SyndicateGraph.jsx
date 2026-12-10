@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Network, AlertOctagon } from "lucide-react";
 
-const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "https://onrender.com") + "";
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "https://green-audit-verify.onrender.com") + "";
 
 export function SyndicateGraph() {
   const [graph, setGraph] = useState({ nodes: [], edges: [] });

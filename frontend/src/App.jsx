@@ -7,7 +7,7 @@ import { MiningMapTab } from "./MiningMapTab";
 import { LoginPage } from "./LoginPage";
 import { PublicCitizenView } from "./PublicCitizenView";
 
-const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "https://onrender.com") + "";
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.VITE_API_URL || "https://green-audit-verify.onrender.com") + "";
 
 export default function App() {
   const [user, setUser] = useState(null);
